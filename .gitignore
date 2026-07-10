@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Dossiers de travail / import
+_import_test/
+_import/
+
+# macOS
+.DS_Store

@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls -la /Users/megretleo/scr/photo_WD300-8K 2>/dev/null && echo \"---VOLUMES---\" && ls -la /Volumes/ && echo \"---PYTHON---\" && which python3 && python3 --version)",
+      "Bash(python3 -m pip install \"PySide6>=6.6\")"
+    ]
+  }
+}

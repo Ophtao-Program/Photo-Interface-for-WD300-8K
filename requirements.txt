@@ -1,0 +1,10 @@
+# Dépendances du projet WD300-8K.
+#
+# Les étapes 1-2 (détection appareil + import) ne nécessitent AUCUNE
+# dépendance : elles n'utilisent que la bibliothèque standard de Python.
+#
+# Les dépendances ci-dessous seront nécessaires pour l'interface graphique
+# (étapes 3 à 6) : affichage, recadrage, sélection, export.
+
+PySide6>=6.6      # interface graphique (Qt)
+Pillow>=10.0      # traitement d'image : miniatures, recadrage, orientation EXIF
