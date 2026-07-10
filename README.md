@@ -10,8 +10,7 @@
 L'appareil photo **WD300-8K** produit des clichés en très haute résolution
 (~88 mégapixels). Branché en USB, il apparaît comme un volume amovible nommé
 `UDISKWD300` (formaté en FAT32). Cet outil automatise tout le travail autour de
-ces photos, dans une interface volontairement **sobre et rapide à prendre en
-main**, pensée pour un usage en cabinet médical.
+ces photos, dans une interface pensée pour un usage en cabinet médical.
 
 ![Galerie de l'application](docs/galerie.png)
 
@@ -59,8 +58,6 @@ main**, pensée pour un usage en cabinet médical.
 |---------|-----------|
 | ![Galerie](docs/galerie.png) | ![Recadrage](docs/recadrage.png) |
 
-> Les captures utilisent des images de démonstration synthétiques (aucune photo
-> de patient).
 
 ## Prérequis
 
@@ -195,14 +192,3 @@ le code de détection et les chemins sont multiplateformes.
 - **`pip install` échoue sur PySide6** : mettez `pip` à jour
   (`python -m pip install --upgrade pip`) et vérifiez que vous utilisez
   Python 3.10+.
-
-## Feuille de route
-
-- [ ] Recadrage avec rectangle déplaçable / redimensionnable après tracé.
-- [ ] Empaquetage en exécutable Windows (`.exe`) pour un lancement sans Python.
-- [ ] Lancement automatique du mode surveillance au démarrage de la session.
-
-## Licence
-
-Projet interne. Licence à préciser par le propriétaire du dépôt avant toute
-diffusion publique.
