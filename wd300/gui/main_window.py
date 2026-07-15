@@ -11,6 +11,7 @@ Double-cliquer (ou clic droit) une photo permet de la recadrer ou la supprimer.
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 from PySide6.QtCore import QSize, Qt, QTimer
@@ -98,6 +99,16 @@ class MainWindow(QMainWindow):
             # Mode surveillance : la fenêtre reste masquée et le programme
             # tourne en arrière-plan. Elle ne s'ouvrira qu'à la détection
             # de l'appareil (voir _on_device_found).
+            #
+            # Cas Ophtao-App : l'hôte lance ses ouvriers avec la fenêtre de
+            # démarrage masquée (STARTUPINFO wShowWindow=SW_HIDE). Qt applique
+            # cet état à la PREMIÈRE fenêtre affichée : sans précaution, le
+            # premier show() resterait invisible et la fenêtre ne pourrait
+            # jamais apparaître. On « consomme » cet état ici, sur un show()
+            # volontairement suivi de hide() — invisible dans les deux cas.
+            if os.environ.get("OPHTAO_HOTE") == "1":
+                self.show()
+                self.hide()
             self._setup_tray()
             self._start_watch()
         else:
