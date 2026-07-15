@@ -14,7 +14,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-from PySide6.QtCore import QSize, Qt, QTimer
+from PySide6.QtCore import QSize, Qt, QTimer, Signal
 from PySide6.QtGui import (
     QColor,
     QIcon,
@@ -81,6 +81,12 @@ QListWidget::item:selected { background: #d9e8ff; color: #000; }
 
 
 class MainWindow(QMainWindow):
+    # Demande d'ouverture venue d'un AUTRE thread (ordre « ouvrir » d'Ophtao-App,
+    # lu sur stdin par lancer_wd300.py). Passer par un signal est obligatoire :
+    # toucher la fenêtre depuis ce thread planterait Qt. La connexion devient
+    # automatiquement « queued », donc _reveal s'exécute sur le thread graphique.
+    ouverture_demandee = Signal()
+
     def __init__(self, watch: bool = False) -> None:
         super().__init__()
         self.setWindowTitle("WD300-8K — Photos")
@@ -109,7 +115,14 @@ class MainWindow(QMainWindow):
             if os.environ.get("OPHTAO_HOTE") == "1":
                 self.show()
                 self.hide()
-            self._setup_tray()
+                # Pas de seconde icône système : la pastille d'Ophtao-App
+                # affiche déjà l'état de ce module et porte « Ouvrir la fenêtre
+                # WD300-8K » (modules/wd300/integration.ts). Son « Quitter »
+                # n'aurait de toute façon pas de sens ici : le cœur relancerait
+                # aussitôt l'ouvrier qu'il supervise.
+                self.ouverture_demandee.connect(self._reveal)
+            else:
+                self._setup_tray()
             self._start_watch()
         else:
             # Mode normal : une détection immédiate à l'ouverture.

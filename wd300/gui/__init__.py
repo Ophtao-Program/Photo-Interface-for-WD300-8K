@@ -7,11 +7,14 @@ from PySide6.QtWidgets import QApplication
 from .main_window import MainWindow
 
 
-def run(watch: bool = False) -> int:
+def run(watch: bool = False, on_ready=None) -> int:
     """Lance l'application graphique.
 
     watch : si True, active le mode surveillance (démarrage automatique dès
     que l'appareil est branché).
+    on_ready : appelé avec la fenêtre juste avant la boucle d'événements. Sert
+    à l'ouvrier Ophtao-App (lancer_wd300.py), qui a besoin de la fenêtre pour
+    lui relayer l'ordre « ouvrir » reçu sur stdin.
     """
     app = QApplication(sys.argv)
     app.setApplicationName("WD300-8K")
@@ -23,4 +26,6 @@ def run(watch: bool = False) -> int:
         app.setQuitOnLastWindowClosed(False)
     else:
         window.show()
+    if on_ready is not None:
+        on_ready(window)
     return app.exec()
